@@ -93,7 +93,9 @@ async function variant(edit) {
   if (edit === 'resign') { const e = structuredClone(e2); e.manifest.decision.status = 'PASS'; return forge(e); }
   return e2;
 }
+let checkRequest = 0;
 async function runChecks(edit) {
+  const request = ++checkRequest;
   const out = $('#checks');
   const pinned = $('#pin').checked;
   const evidence = await variant(edit);
@@ -115,20 +117,19 @@ async function runChecks(edit) {
   const verdict = items.every((i) => i.ok) ? { ok: true, name: 'Record accepted', detail: pinned ? 'intact and signed by the key you trust' : 'intact, but only self-consistent: an edited copy re-signed with any key also passes this' } : { ok: false, name: 'Record rejected', detail: 'at least one check failed, so this evidence cannot be relied on' };
   items.unshift(verdict);
   items.push({ ok: null, name: 'Not established', detail: 'that the endpoint ran the declared configuration, that production matches it, or that the system is safe' });
+  if (request !== checkRequest) return;
   out.innerHTML = items.map((i) => `<li><span class="r ${i.ok === null ? '' : i.ok ? 'ok' : 'bad'}">${i.ok === null ? 'Note' : i.ok ? 'Pass' : 'Fail'}</span><span>${esc(i.name)}<small>${esc(i.detail)}</small></span></li>`).join('');
 }
 let current = 'none';
-for (const b of document.querySelectorAll('.edits .button')) {
-  b.setAttribute('aria-pressed', String(b.dataset.edit === current));
-  b.addEventListener('click', () => {
-    current = b.dataset.edit;
-    for (const o of document.querySelectorAll('.edits .button')) o.setAttribute('aria-pressed', String(o === b));
-    if (current === 'resign' && !ed25519) return;
-    runChecks(current);
-  });
+const editButtons = [...document.querySelectorAll('.edits .button')];
+function selectEdit(edit) {
+  if (edit === 'resign' && !ed25519) return;
+  current = edit;
+  for (const button of editButtons) button.setAttribute('aria-pressed', String(button.dataset.edit === edit));
+  runChecks(edit);
 }
+for (const button of editButtons) button.addEventListener('click', () => selectEdit(button.dataset.edit));
 $('#pin').addEventListener('change', () => runChecks(current));
-runChecks('none');
 
 /* ---------- Tabs ---------- */
 const tabs = [...document.querySelectorAll('.tabs [role="tab"]')];
@@ -151,5 +152,18 @@ tabs.forEach((t, i) => {
 });
 
 // Open a tab from the address, for links such as record/#verify.
-const fromHash = { '#verify': 'tab-verify', '#manifest': 'tab-manifest', '#compare': 'tab-compare' }[location.hash];
-if (fromHash) select(document.getElementById(fromHash));
+const tabsByHash = new Map([
+  ['#verify', 'tab-verify'],
+  ['#verify-edited', 'tab-verify'],
+  ['#manifest', 'tab-manifest'],
+  ['#compare', 'tab-compare'],
+]);
+function selectFromHash() {
+  const tabId = tabsByHash.get(location.hash);
+  if (tabId) select(document.getElementById(tabId));
+  if (tabId !== 'tab-verify') return false;
+  selectEdit(location.hash === '#verify-edited' ? 'decision' : 'none');
+  return true;
+}
+if (!selectFromHash()) selectEdit('none');
+addEventListener('hashchange', selectFromHash);

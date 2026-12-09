@@ -1,86 +1,93 @@
-// Motion for the public page: the hero intro and section reveals.
-// GSAP + ScrollTrigger drive every timeline; Lenis is the only smooth-scroll engine.
-// Without JavaScript or with reduced motion, every element keeps its final state.
-import { play as playScan, setDay } from './scan.js';
-
-const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const preferences = matchMedia('(prefers-reduced-motion: reduce)');
 const { gsap, ScrollTrigger, Lenis } = window;
-const cleanups = [];
+let stopMotion = () => {};
 
-/* ---------- Words: split a heading for the reveal, keeping its accessible name ---------- */
-function split(el) {
-  if (!el || el.children.length) return [];
-  const text = el.textContent;
+function splitHeading(heading) {
+  const original = [...heading.childNodes];
   const name = document.createElement('span');
   name.className = 'sr-only';
-  name.textContent = text;
-  const shown = document.createElement('span');
-  shown.setAttribute('aria-hidden', 'true');
-  for (const part of text.split(/(\s+)/)) {
-    if (!part) continue;
-    if (/^\s+$/.test(part)) { shown.append(part); continue; }
-    const outer = document.createElement('span');
-    const inner = document.createElement('span');
-    outer.className = 'w';
-    inner.className = 'wi';
-    inner.textContent = part;
-    outer.append(inner);
-    shown.append(outer);
+  name.textContent = heading.textContent;
+  const visible = document.createElement('span');
+  visible.setAttribute('aria-hidden', 'true');
+  const words = [];
+
+  for (const node of original) {
+    const line = node.nodeType === Node.TEXT_NODE ? visible : node.cloneNode(false);
+    for (const part of node.textContent.split(/(\s+)/)) {
+      if (!part) continue;
+      if (/^\s+$/.test(part)) {
+        line.append(part);
+        continue;
+      }
+      const word = document.createElement('span');
+      word.className = 'reveal-word';
+      word.textContent = part;
+      line.append(word);
+      words.push(word);
+    }
+    if (line !== visible) visible.append(line);
   }
-  el.replaceChildren(name, shown);
-  return [...shown.querySelectorAll('.wi')];
+  heading.replaceChildren(name, visible);
+  return { words, restore: () => heading.replaceChildren(...original) };
 }
 
-const REVEAL = '.points > li, .steps > li, .readout, .teaser-grid > div > *, .teaser .talk, .now > div > p, .dates > li, .story > li, .ledger-cols > div, .real-note, .split > div > p, .offers > div';
-
-if (gsap && ScrollTrigger && Lenis && !reduced) {
+function startMotion() {
+  if (preferences.matches || !gsap || !Lenis || !ScrollTrigger) return () => {};
   gsap.registerPlugin(ScrollTrigger);
-  document.documentElement.classList.add('motion');
-
-  const lenis = new Lenis({ autoRaf: false, anchors: { offset: -72 }, lerp: 0.11 });
-  lenis.on('scroll', ScrollTrigger.update);
+  const lenis = new Lenis({ autoRaf: false, anchors: true, lerp: 0.12 });
+  const timelines = [];
+  const restoreHeadings = [];
   const tick = (time) => lenis.raf(time * 1000);
-  gsap.ticker.add(tick);
-  gsap.ticker.lagSmoothing(0);
-
-  // Intro: the headline rises word by word, then the instrument runs v2.0 against v1.0 day by day.
-  const heroWords = split(document.querySelector('.hero h1'));
-  setDay(0);
-  const intro = gsap.timeline({ defaults: { ease: 'power3.out' } });
-  intro.from(heroWords, { yPercent: 105, duration: 0.8, stagger: 0.05 })
-    .from('.hero .lead', { y: 12, opacity: 0, duration: 0.7 }, 0.35)
-    .from('.scan', { y: 24, opacity: 0, duration: 0.9 }, 0.2)
-    .call(() => playScan(), null, 0.7);
-
-  // Each section: heading words, then its content in reading order. Played once.
-  for (const section of document.querySelectorAll('main > section:not(.hero)')) {
-    const words = split(section.querySelector('h2'));
-    const items = [...section.querySelectorAll(REVEAL)];
-    gsap.set(words, { yPercent: 105 });
-    gsap.set(items, { opacity: 0, y: 18 });
-    let played = false;
-    const play = () => {
-      if (played) return;
-      played = true;
-      gsap.timeline({ defaults: { ease: 'power3.out' } })
-        .to(words, { yPercent: 0, duration: 0.75, stagger: 0.045 })
-        .to(items, { opacity: 1, y: 0, duration: 0.6, stagger: 0.06, ease: 'power2.out', clearProps: 'transform,opacity' }, words.length ? '-=0.5' : 0);
-    };
-    ScrollTrigger.create({ trigger: section, start: 'top 80%', onEnter: play, onEnterBack: play, onLeave: play });
-  }
-
   const refresh = () => ScrollTrigger.refresh();
-  document.fonts?.ready.then(refresh);
+  lenis.on('scroll', ScrollTrigger.update);
+  gsap.ticker.add(tick);
   addEventListener('load', refresh, { once: true });
-  cleanups.push(() => {
+  document.fonts?.ready.then(refresh);
+
+  const intro = gsap.timeline({ defaults: { ease: 'power3.out', clearProps: 'transform' } });
+  intro.from('.hero-copy h1', { y: 9, duration: .66 })
+    .from('.scan', { y: 15, duration: .78 }, 0);
+  timelines.push(intro);
+
+  const reveals = 'IntersectionObserver' in window ? new IntersectionObserver((entries) => {
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting) continue;
+      reveals.unobserve(target);
+      const { words, restore } = splitHeading(target);
+      restoreHeadings.push(restore);
+      timelines.push(gsap.from(words, {
+        y: 9, opacity: .55, duration: .53, stagger: .035, ease: 'power3.out',
+        onComplete: restore,
+      }));
+    }
+  }, { threshold: .2 }) : null;
+  document.querySelectorAll('[data-reveal]').forEach((heading) => reveals?.observe(heading));
+
+  const readoutIntro = gsap.from('.readout', {
+    y: 10, duration: .6, ease: 'power3.out', clearProps: 'transform',
+    scrollTrigger: { trigger: '.readout', start: 'top 88%', once: true },
+  });
+  return () => {
+    reveals?.disconnect();
+    timelines.forEach((timeline) => timeline.revert());
+    restoreHeadings.forEach((restore) => restore());
+    readoutIntro.scrollTrigger?.kill();
+    readoutIntro.revert();
+    removeEventListener('load', refresh);
     gsap.ticker.remove(tick);
     lenis.destroy();
-    ScrollTrigger.getAll().forEach((t) => t.kill());
-    intro.kill();
-  });
+  };
 }
 
+function updateMotion() {
+  stopMotion();
+  stopMotion = startMotion();
+}
+preferences.addEventListener('change', updateMotion);
 addEventListener('pagehide', (event) => {
-  if (event.persisted) return;
-  cleanups.forEach((fn) => fn());
-}, { once: true });
+  if (!event.persisted) {
+    preferences.removeEventListener('change', updateMotion);
+    stopMotion();
+  }
+});
+updateMotion();
