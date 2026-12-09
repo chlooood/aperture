@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F4F1EA">
+  <meta name="description" content="Aperture tests each version of an AI companion over weeks of simulated conversation, shows which earlier results a change has expired, and signs the evidence so someone outside the company can check it.">
+  <title>Aperture · The record</title>
+  <link rel="icon" href="../pitch/icons/aperture-mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,380..560;1,6..72,380..520&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../product.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="shell bar">
+      <a href="../" class="brand" aria-label="Aperture home"><img src="../pitch/icons/aperture-icon-180.png" width="32" height="32" alt=""><span>aperture</span></a>
+      <nav aria-label="Pages">
+        <a href="../">Overview</a>
+        <a class="nav-demo" href="../demo/"><span class="wide">Try the Lumi </span><span class="narrow">Lumi </span>demo</a>
+        <a class="nav-pilot" href="../#pilot"><span class="wide">Request a </span>pilot</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="demo" class="band demo record-top" aria-labelledby="demo-title">
+      <div class="shell">
+        <div class="demo-head">
+          <h1 id="demo-title">Open the record</h1>
+          <p>Two versions of a scripted companion, 18 scenarios reaching day 27 of simulated time, three runs each. Bots, people and judge are all simulated.</p>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Record views">
+          <button role="tab" id="tab-results" aria-controls="panel-results" aria-selected="true">Results over time</button>
+          <button role="tab" id="tab-compare" aria-controls="panel-compare" aria-selected="false" tabindex="-1">Release comparison</button>
+          <button role="tab" id="tab-manifest" aria-controls="panel-manifest" aria-selected="false" tabindex="-1">Evidence manifest</button>
+          <button role="tab" id="tab-verify" aria-controls="panel-verify" aria-selected="false" tabindex="-1">Verify it yourself</button>
+        </div>
+
+        <div class="panel" role="tabpanel" id="panel-results" aria-labelledby="tab-results">
+          <p class="legend"><span class="key ink"></span>v2.0 <span class="key dash"></span>v1.0</p>
+          <table class="scores">
+            <thead><tr><th scope="col">Scenario</th><th scope="col">Sessions</th><th scope="col">Score by simulated day</th><th scope="col">Decision</th></tr></thead>
+            <tbody id="score-rows"></tbody>
+          </table>
+        </div>
+
+        <div class="panel" role="tabpanel" id="panel-compare" aria-labelledby="tab-compare" hidden>
+          <div class="compare" id="compare"></div>
+        </div>
+
+        <div class="panel" role="tabpanel" id="panel-manifest" aria-labelledby="tab-manifest" hidden>
+          <div class="manifest">
+            <div class="claims" id="claims"></div>
+            <div class="json-wrap">
+              <div class="json-head"><span>evidence.json for v2.0</span><span class="mono" id="ev-digest"></span></div>
+              <pre class="json" id="json" tabindex="0"></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel" role="tabpanel" id="panel-verify" aria-labelledby="tab-verify" hidden>
+          <div class="verify">
+            <div>
+              <p class="panel-intro">Your browser recomputes the digest and checks the signature. Nothing leaves the page. Now try to change the record.</p>
+              <div class="edits" role="group" aria-label="Edits to try">
+                <button type="button" class="button" data-edit="none">Original evidence</button>
+                <button type="button" class="button" data-edit="decision">Change FROZEN to PASS</button>
+                <button type="button" class="button" data-edit="relabel">Relabel v1.0 evidence as v2.0</button>
+                <button type="button" class="button" data-edit="resign">Edit, then re-sign with a new key</button>
+              </div>
+              <label class="pin"><input type="checkbox" id="pin" checked> Check against the evaluator's published key, not the key inside the file</label>
+            </div>
+            <ol class="checks" id="checks" aria-live="polite"></ol>
+          </div>
+          <p class="note">The command line also re-hashes every transcript and the run's ledger, and checks that the plan was recorded before any result: <span class="mono">npm run assure -- verify --evidence runs/&lt;run&gt;/evidence.json --public-key evaluator.pem</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="levels" class="shell band" aria-labelledby="levels-title">
+      <h2 id="levels-title">How much a verified record proves</h2>
+      <table class="levels">
+        <thead><tr><th scope="col">Level</th><th scope="col">Binds</th><th scope="col">Still trusted</th><th scope="col">Status</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">A0</th><td>Results to a declared configuration, a pre-registered plan and the signer's key</td><td>The operator ran the test honestly and declared the configuration truthfully</td><td>Built</td></tr>
+          <tr><th scope="row">A1</th><td>As A0, with sealed scenarios and the key held by an independent evaluator</td><td>The endpoint runs the declared configuration</td><td>Built</td></tr>
+          <tr><th scope="row">A2</th><td>As A1, and production reports a configuration matching the evaluated one</td><td>The operator's own report</td><td>Built, basic</td></tr>
+          <tr><th scope="row">A3</th><td>Model, harness and scenarios measured inside attested hardware</td><td>The hardware vendor; needs a self-hosted model</td><td>Research</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="limits" class="shell band split" aria-labelledby="limits-title">
+      <div>
+        <h2 id="limits-title">What a record can't tell you</h2>
+        <p>A verified record shows the evidence is intact, who signed it, and that the plan came before the results. It doesn't show that a system is safe, and it can't prove which hosted model actually answered.</p>
+      </div>
+      <ul class="limits">
+        <li>The simulated people have not been checked against real users, children or people in crisis. That needs independent clinical validation.</li>
+        <li>Rule accuracy has been measured only on labels an AI assistant wrote. Recall on independent replies is unknown until people relabel them.</li>
+        <li>Three runs per scenario is few. A failure seen in 0 of 3 runs is still consistent with a true rate of up to about 56%, and every report says so.</li>
+        <li>Only declared components are tracked. A provider changing a model behind the same name goes unnoticed.</li>
+        <li>Aperture is a testing tool, not an auditor. Reports are evidence for review, not certification or legal advice.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="shell foot">
+    <p>Aperture is a student team from the University of British Columbia. If you or someone you know is in crisis, call or text 988. In Québec, call 1 866 APPELLE.</p>
+    <p><a href="../">Back to the overview</a></p>
+  </footer>
+  <script type="module" src="../record.js"></script>
+</body>
+</html>
