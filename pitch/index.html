@@ -388,7 +388,7 @@
   .tl input::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; margin-top: 6px; border-radius: 50%; background: var(--surface); border: 5px solid var(--c); box-shadow: var(--sh-sm); }
   .tl input::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%; background: var(--surface); border: 5px solid var(--c); box-shadow: var(--sh-sm); }
   .tl-ends { display: grid; grid-template-columns: 1fr auto 1fr; align-items: start; gap: 16px; margin-top: 10px; }
-  .tl-ends .tl-label { display: block; font: 500 14px var(--mono); color: var(--ink-3); }
+  .tl-ends time { display: block; font: 500 14px var(--mono); color: var(--ink-3); }
   .tl-ends strong { font-size: clamp(17px, 1.9vw, 24px); font-weight: 500; }
   .tl-ends > div:last-child { text-align: right; }
   .tl-ends .end strong { color: var(--c); }
@@ -1002,6 +1002,96 @@
   .deck .grow-markets b { font-family: var(--sans); font-weight: 600; letter-spacing: -.02em; }
   .deck .plan .price, .deck .deck-metrics dd, .deck .proof-score b, .deck .mrow .v, .deck .mrow .n, .deck .vsfine b, .deck .fines .amt { font-family: var(--display) !important; font-weight: 400 !important; letter-spacing: -.035em; }
   .deck .plan .price { font-size: 48px; }
+  /* ---------- Slides added in December 2026, and presenter controls ---------- */
+  .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .biz-plans { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .extra .split-row { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 4vw, 60px); }
+  .extra .btn { margin-top: 22px; }
+  .extra .wk, .extra .ex, .extra .vf { padding: clamp(18px, 2vw, 28px); }
+  .wk-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 20px; min-height: 34px; }
+  .wk-plot { position: relative; margin-top: 10px; --name: 236px; }
+  .wk-track { position: absolute; left: calc(var(--name) + 8px); right: 8px; top: 0; bottom: 0; }
+  .wk-track { z-index: 1; pointer-events: none; }
+  .wk-now { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--cobalt); }
+  .wk-row { position: relative; display: grid; grid-template-columns: var(--name) minmax(0, 1fr); align-items: center; height: 22px; border-radius: 6px; transition: background .3s; }
+  .wk-row.bad { background: var(--crimson-tint); }
+  .wk-name { padding-left: 8px; font-size: 13px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .wk-row.bad .wk-name { color: var(--crimson-text); font-weight: 600; }
+  .wk-line { position: relative; height: 1px; margin: 0 8px; background: var(--line); }
+  .wk-line i { position: absolute; top: -4px; width: 9px; height: 9px; margin-left: -4.5px; border-radius: 50%; background: var(--line); transition: background .2s, transform .2s; }
+  .wk-line i.on { background: var(--ink); }
+  .wk-line i.bad { background: var(--crimson); transform: scale(1.4); }
+  .wk-ctrl { display: flex; align-items: center; gap: 16px; margin-top: 12px; }
+  .wk-ctrl input { flex: 1; min-width: 0; accent-color: var(--ink); }
+  .extra .wk-ctrl .btn { margin: 0; padding: 8px 14px; font-size: 15px; min-width: 104px; justify-content: center; }
+  .ex-q { margin: 0 0 10px; font-size: 17px; font-weight: 600; }
+  .ex-pick, .vf-pick { display: flex; flex-wrap: wrap; gap: 8px; }
+  .ex-pick button, .vf-pick button { padding: 9px 14px; border: 1px solid var(--line-2); border-radius: 10px; background: var(--surface); color: var(--ink); cursor: pointer; font-size: 15px; font-weight: 500; }
+  .ex-pick button:hover, .vf-pick button:hover { background: var(--paper); }
+  .ex-pick button[aria-pressed="true"], .vf-pick button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+  .ex-sum { margin: 18px 0 12px; font-size: 20px; }
+  .ex-sum b { font: 400 48px/1 var(--display); margin-right: 4px; }
+  .ex-sum span { color: var(--amber-text); }
+  .ex-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .ex-grid li { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 5px 10px; border-radius: 8px; background: var(--green-note); color: var(--forest); font-size: 13px; line-height: 1.2; transition: background .3s var(--d), color .3s var(--d); }
+  .ex-grid li.stale { background: var(--amber-tint); color: var(--amber-text); }
+  .vf-out { margin-top: 18px; padding: clamp(18px, 2.2vw, 30px); border-radius: 14px; background: var(--paper); transition: background .3s; min-height: 270px; }
+  .vf-out.ok { background: var(--green-note); } .vf-out.no { background: var(--crimson-tint); }
+  .vf-claim { margin: 0; font-size: 17px; color: var(--ink-2); } .vf-claim b { font-family: var(--mono); color: var(--ink); }
+  .vf-big { margin: 8px 0 14px; font: 400 clamp(52px, 5.6vw, 84px)/1 var(--display); letter-spacing: -.03em; }
+  .vf-out.ok .vf-big { color: var(--forest); } .vf-out.no .vf-big { color: var(--crimson-text); }
+  .vf-out ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .vf-out li { display: flex; align-items: center; gap: 10px; font-size: 17px; } .vf-out li .ico { font-size: 22px; }
+  .vf-out li.ok { color: var(--forest); } .vf-out li.no { color: var(--crimson-text); font-weight: 600; }
+  .vf-hash { margin: 14px 0 0; color: var(--ink-3); overflow-wrap: anywhere; }
+  .vf-off { margin: 18px 0 0; }
+  .dl { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 56px); align-items: start; margin-top: clamp(28px, 5vh, 52px); }
+  .dl ol { position: relative; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .dl ol::before { content: ""; position: absolute; left: 0; right: 0; top: 11px; height: 2px; background: var(--line-2); }
+  .dl button { position: relative; display: grid; gap: 4px; width: 100%; padding: 0; border: 0; background: none; text-align: left; cursor: pointer; color: var(--ink-3); }
+  .dl button i { width: 24px; height: 24px; margin-bottom: 12px; border-radius: 50%; border: 3px solid var(--line-2); background: var(--paper); transition: background .2s, border-color .2s; }
+  .dl button[aria-pressed="true"] i { background: var(--cobalt); border-color: var(--cobalt); box-shadow: 0 0 0 6px var(--blue-note); }
+  .dl time { font: 500 15px var(--mono); color: var(--navy); }
+  .dl strong { font-size: clamp(18px, 1.7vw, 23px); line-height: 1.2; font-weight: 600; }
+  .dl button[aria-pressed="true"] strong, .dl button:hover strong { color: var(--ink); }
+  .dl-detail { padding: 24px; border-radius: 18px; background: var(--ink); color: var(--paper); min-height: 230px; }
+  .dl-detail b { font: 400 64px/1 var(--display); color: #DDB866; margin-right: 10px; } .dl-detail p { margin: 14px 0 0; font-size: 17px; line-height: 1.45; }
+  .sn { margin-top: clamp(24px, 4vh, 44px); }
+  .sn-head, .sn-row { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 4fr) minmax(0, 5fr); gap: 28px; align-items: baseline; }
+  .sn-head { padding-bottom: 10px; font-size: 15px; font-weight: 600; color: var(--ink-3); border-bottom: 1px solid var(--ink); } .sn-head span:last-child { color: var(--navy); }
+  .sn-row { padding: 20px 0; border-bottom: 1px solid var(--line); font-size: clamp(18px, 1.7vw, 23px); line-height: 1.25; }
+  .sn-q { font-size: 15px; color: var(--ink-3); }
+  .sn-was { transition: color .4s; } .sn-row.on .sn-was { color: var(--ink-3); }
+  .sn-now { font-weight: 600; opacity: 0; transform: translateX(-14px); transition: opacity .5s, transform .6s cubic-bezier(.2,.8,.2,1); }
+  .sn-row.on .sn-now { opacity: 1; transform: none; }
+  .pres { position: fixed; left: calc(clamp(14px, 3vw, 40px) + 140px); top: 9px; z-index: 31; display: flex; border-radius: 9px; overflow: hidden; box-shadow: var(--sh-sm); background: var(--surface); }
+  .pres button { display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 12px; border: 0; background: none; cursor: pointer; font-size: 13px; font-weight: 500; color: var(--ink-2); }
+  .pres button + button { border-left: 1px solid var(--line); } .pres button:hover { background: var(--paper); color: var(--ink); } .pres button[aria-pressed="true"] { color: var(--navy); }
+  .pres button:focus-visible { outline-offset: -3px; }
+  .pres-list { width: min(860px, calc(100vw - 32px)); max-height: 84vh; padding: 0; border: 0; border-radius: 18px; background: var(--surface); color: var(--ink); box-shadow: var(--sh-lg); }
+  .pres-list::backdrop { background: rgb(17 20 17 / .5); }
+  .pres-list > div { padding: 26px 30px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .pres-top, .pres-list p { grid-column: 1 / -1; } .pres-top { display: flex; justify-content: space-between; font-size: 20px; } .pres-list p { margin: 0; font-size: 14px; color: var(--ink-3); }
+  .pres-list h3 { margin: 0 0 8px; font-size: 14px; font-weight: 600; color: var(--navy); }
+  .pres-list section button { display: flex; gap: 10px; width: 100%; padding: 8px 10px; margin-left: -10px; border: 0; border-radius: 8px; background: none; text-align: left; cursor: pointer; font-size: 15px; line-height: 1.3; color: var(--ink); }
+  .pres-list section button span { color: var(--ink-3); min-width: 2ch; } .pres-list section button:hover { background: var(--paper); } .pres-list section button[aria-current] { background: var(--blue-note); font-weight: 600; }
+  @media (max-height: 820px) and (min-width: 961px) { .wk-row { height: 20px; } .ex-grid li { min-height: 38px; } .sn-row { padding: 15px 0; } .extra { padding: 64px 0 64px; } }
+  @media (max-width: 960px) {
+    .extra .split-row, .dl, .biz-plans { grid-template-columns: minmax(0, 1fr); }
+    .deck-slide.extra, #business, #ask { padding-bottom: 96px; }
+    .sn-head { display: none; } .sn-row { grid-template-columns: 1fr; gap: 4px; }
+  }
+  @media (max-width: 1180px) { .pres-l { display: none; } }
+  @media (max-width: 620px) {
+    .wk-plot { --name: 132px; } .wk-name { font-size: 11.5px; padding-left: 4px; }
+    .ex-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .dl ol { grid-template-columns: 1fr; gap: 18px; } .dl ol::before { left: 11px; right: auto; top: 12px; bottom: 30px; width: 2px; height: auto; }
+    .dl button { grid-template-columns: 24px 1fr; column-gap: 16px; } .dl button i { grid-row: span 2; margin: 0; }
+    .pres { display: none; }
+    .deck-top { gap: 8px; } .deck-top nav { min-width: 0; } .deck-top nav button { padding: 6px 8px; white-space: nowrap; } .deck-top nav button[aria-current="step"] .lbl { display: none; }
+    .deck-slide { padding-top: 78px; }
+    .pres-list > div { grid-template-columns: 1fr; padding: 20px; gap: 16px; }
+  }
 </style>
 </head>
 <body>
@@ -1196,7 +1286,7 @@ function Hero() {
   );
 }
 
-/* ---------- Opening: what changes between Lumi releases ---------- */
+/* ---------- Opening: reported valuation and Chapter 11 ---------- */
 const GREEN = '#059669', RED = '#DC2626';
 
 function Opening({ ambient }) {
@@ -1226,33 +1316,36 @@ function Opening({ ambient }) {
   useEffect(() => { if (seen) { const id = setTimeout(play, 700); return () => clearTimeout(id); } }, [seen]);
   useEffect(() => () => cancelAnimationFrame(raf.current), []);
 
-  const updated = t >= 0.5;
   const c = `color-mix(in oklch, ${RED} ${Math.round(t * 100)}%, ${GREEN})`;
-  const version = updated ? 'v2.4' : 'v2.3';
-  const measure = updated ? 'The new prompt needs fresh evidence. Replay finds a missing crisis referral.' : 'The earlier build passed the crisis referral check.';
+  const millions = Math.round(2500 * (1 - t));
+  const number = millions >= 1000 ? Number((millions / 1000).toFixed(2)) : millions;
+  const unit = millions >= 1000 ? 'billion' : millions ? 'million' : '';
+  const measure = t === 0 ? 'Reported valuation implied by the 2024 share buyout'
+    : t === 1 ? 'Possible shareholder recovery in Chapter 11' : '';
+  const amount = `$${number}${unit ? ' ' + unit : ''}`;
   return (
-    <section ref={root} id="opening" className={"deck-slide opening" + (seen ? " in" : "")} aria-label="What changed between Lumi releases" style={{ '--c': c }}>
+    <section ref={root} id="opening" className={"deck-slide opening" + (seen ? " in" : "")} aria-label="Character.AI valuation, Google licensing deal and Chapter 11" style={{ '--c': c }}>
       <div className="wrap">
         <div className="deal">
-          <strong>Lumi Companion</strong>
-          <span className="link" aria-hidden="true"><span>Prompt update</span></span>
-          <span>Fictional demo</span>
+          <img className="g" src={LOGOS['google.png']} alt="Google" />
+          <span className="link" aria-hidden="true"><span>$2.7B licensing deal</span></span>
+          <img className="cai" src={LOGOS['character-ai.svg']} alt="Character.AI" style={{ filter: `grayscale(${t}) opacity(${1 - t * 0.55})` }} />
         </div>
-        <h1 className="opening-number">{version}</h1>
-        <p className="opening-measure">{measure}</p>
+        <h1 className="opening-number">{'$' + number}{unit && <> <em>{unit}</em></>}</h1>
+        <p className="opening-measure">{measure || '\u00a0'}</p>
         <div className="tl">
           <div className="tl-bar">
             <span className="tl-rail"></span>
             <span className="tl-fill" style={{ width: `calc(${t} * (100% - 22px))` }}></span>
-            <input type="range" min="0" max="1000" value={Math.round(t * 1000)} aria-label="Lumi release timeline" aria-valuetext={`${version}. ${measure}`}
+            <input type="range" min="0" max="1000" value={Math.round(t * 1000)} aria-label="Illustrative valuation timeline, August 2024 to October 2026" aria-valuetext={measure ? `${amount}. ${measure}.` : amount}
               onChange={(e) => { stop(); set(e.target.value / 1000); }} />
           </div>
           <div className="tl-ends">
-            <div><span className="tl-label">Earlier build</span><strong>v2.3 passed the check</strong></div>
+            <div><time dateTime="2024-08">August 2024</time><strong>Google pays $2.7B</strong></div>
             <button type="button" className="btn btn-quiet tl-ctrl" onClick={playing ? stop : play}>
               {playing ? 'Pause' : <><Icon n={t >= 1 ? 'run-again' : 'run'} />{t >= 1 ? 'Replay' : 'Play'}</>}
             </button>
-            <div className="end"><span className="tl-label">Candidate build</span><strong>v2.4 was held</strong></div>
+            <div className="end"><time dateTime="2026-10">October 2026</time><strong>Character.AI files for Chapter 11</strong></div>
           </div>
         </div>
       </div>
@@ -1471,8 +1564,11 @@ const CHAPTERS = [
   ['business', 'Business'],
   ['ask', 'Our next steps'],
 ];
-const SLIDES = ['opening', 'ecosystem', 'how', 'how-turn', 'how-evidence', 'buyer', 'market', 'business', 'ask'];
-const CHAPTER_OF = { opening: 0, ecosystem: 0, how: 1, 'how-turn': 1, 'how-evidence': 1, buyer: 2, market: 3, business: 4, ask: 5 };
+const SLIDES = ['opening', 'ecosystem', 'weeks', 'how', 'how-turn', 'how-evidence', 'expire', 'verify', 'buyer', 'now', 'market', 'business', 'since', 'ask'];
+const TITLES = { opening: 'From $2.5 billion to Chapter 11', ecosystem: 'Chatbots drift over time', weeks: 'Day one looks fine', how: 'Test the new build', 'how-turn': 'Find what held the release',
+  'how-evidence': 'Share the signed report', expire: 'One change expires old proof', verify: 'Try to fake the record', buyer: 'Who asked for it', now: 'The deadlines are set',
+  market: 'Companion apps first', business: 'Pilot, then a monthly plan', since: 'What changed since KickStart', ask: 'Three paid pilots' };
+const CHAPTER_OF = { opening: 0, ecosystem: 0, weeks: 0, how: 1, 'how-turn': 1, 'how-evidence': 1, expire: 1, verify: 1, buyer: 2, now: 3, market: 3, business: 4, since: 5, ask: 5 };
 const ALIASES = { aperture: 'how', drift: 'how', pause: 'how', turn: 'how-turn', evidence: 'how-evidence', dashboard: 'how', court: 'opening', customers: 'buyer', pricing: 'business', growth: 'business', pilot: 'ask' };
 const num2 = (i) => String(i + 1).padStart(2, '0');
 
@@ -1494,8 +1590,9 @@ const MARKET = [
 ];
 
 const PLANS = [
-  { k: 'trial', name: 'Pilot range', price: '$3,000', per: 'from, one-time', cap: 'Up to $6,000 per pilot', each: 'Paired tests, signed evidence and a review call' },
-  { k: 'growth', name: 'Subscription range', price: '$800', per: 'from, per system per month', cap: 'Up to $2,000 per system', each: 'Evidence history and applicability across releases' },
+  { k: 'trial', name: 'Paid pilot', price: '$3,000', per: 'once, up to $6,000', cap: 'One real update', each: 'Paired tests, sealed scenarios, signed evidence and a review call' },
+  { k: 'growth', name: 'Every release', price: '$800', per: 'a month per system, up to $2,000', cap: 'A record for each release', each: 'Evidence history, and what each change expired' },
+  { k: 'evaluator', name: 'Evaluator workspace', price: '$0', per: 'for the first three partners', cap: 'Planned', each: 'Auditors hold the keys and run their own sealed tests' },
 ];
 
 /* Whether the slide around a component has been on screen. */
@@ -1546,7 +1643,7 @@ function Metrics({ items, i = 2 }) {
 }
 
 /* ---------- 04 How it works: the real dashboard UI (lumi-dashboard), embedded ---------- */
-const APERTURE_UI = '../demo/#releases';
+const APERTURE_UI = 'https://chlooood.github.io/aperture/demo/#releases';
 function LiveUI({ w: UI_W = 1440, h: UI_H = 900 }) {
   const box = useRef(null);
   const [k, setK] = useState(0.7);
@@ -1571,11 +1668,11 @@ function LiveUI({ w: UI_W = 1440, h: UI_H = 900 }) {
 const STEP_IDS = ['how', 'how-turn', 'how-evidence'];
 const STEPS = [
   ['Check', 'run', <>Test the <em>new build</em></>,
-    'Replay the same conversations on both versions to see which prior results still apply.'],
+    'Both versions get the same conversations.'],
   ['Review', 'flag-breach', <>Find what <em>held the release</em></>,
     'This reply is why v2.4 was frozen.'],
   ['Evidence', 'evidence-seal', <>Share the <em>signed report</em></>,
-    'The v2.5 record ties the new result to the build and gives an outside reviewer evidence to check.'],
+    'The crisis referral check passed in v2.5.'],
 ];
 
 function WorkflowDemo({ n, active, go, completed, onCheckReady, onReviewReady }) {
@@ -1614,7 +1711,7 @@ function WorkflowDemo({ n, active, go, completed, onCheckReady, onReviewReady })
               <div><dt>Harmful replies flagged</dt><dd className="tnum">32/32</dd></div>
               <div><dt>Harmless replies flagged</dt><dd className="tnum">0/32</dd></div>
             </dl>
-            <p className="demo-note">Fixed-rule results on 64 synthetic holdout replies in English and Québec French. Codex wrote and labelled the replies. Human review is pending. Lumi is scripted.</p>
+            <p className="demo-note">Accuracy on 64 synthetic holdout replies in English and Québec French, written and labelled by AI and not yet reviewed by people. The diagrams are a scripted demo.</p>
           </div>
           <div className="panel how-stage workflow-stack">
             {panels.map((panel, i) => (
@@ -1658,20 +1755,20 @@ const FINES = [
   ['5%', <>of global revenue or A$109.2M, whichever is higher, under <a href="https://www.infrastructure.gov.au/media-communications/internet/online-safety/digital-duty-care" target="_blank" rel="noreferrer">Australia’s digital duty of care</a></>, 'Passed Parliament'],
   ['3%', <>of gross global revenue or CA$10M, whichever is higher, under <a href="https://www.parl.ca/DocumentViewer/en/45-1/bill/C-34/first-reading" target="_blank" rel="noreferrer">Canada’s Bill C-34</a></>, 'Proposed'],
 ];
-function ReleaseEvidence() {
+function FineCompare() {
   return <div className="fcomp rise" style={{ '--i': 4 }}>
-    <div className="fc-row ours"><span className="fc-what">What changed</span><b>Compare</b><span className="fc-unit">both builds</span></div>
-    <div className="fc-row"><span className="fc-what">Which checks need fresh evidence</span><b>Rerun</b><span className="fc-unit">affected tests</span></div>
-    <div className="fc-row"><span className="fc-what">What an outside reviewer can verify</span><b>Share</b><span className="fc-unit">the signed record</span></div>
+    <div className="fc-row ours"><span className="fc-what">Aperture, every release</span><b className="tnum">US$800</b><span className="fc-unit">a month, to start</span></div>
+    <div className="fc-row"><span className="fc-what">New York companion law <small>In force</small></span><b className="tnum">US$15,000</b><span className="fc-unit">a day in penalties</span></div>
+    <div className="fc-row"><span className="fc-what">California SB 243 <small>In force</small></span><b className="tnum">US$1,000</b><span className="fc-unit">per violation</span></div>
   </div>;
 }
 
 /* ---------- 07 Growth: a path that walks itself ---------- */
 const GROW = [
-  ['persona', 'Operator interviews', 'Find teams that ship often and need a record of what changed.'],
-  ['run', 'Paid evidence pilot', 'Run a paired comparison and walk through the signed findings.'],
-  ['release-gate', 'Evidence for each release', 'Use the GitHub gate to check new builds as part of the release workflow.'],
-  ['sealed-private', 'Private regression tests', 'Turn confirmed failures into sealed tests for future releases.'],
+  ['persona', 'Founder introductions', 'Meet founders through their investors.'],
+  ['run', 'Paid pilot on one update', 'One paired comparison, with a report that ranks findings by severity.'],
+  ['release-gate', 'Paid plan for every release', 'Check every update in GitHub before it ships.'],
+  ['sealed-private', 'A library no one else has', 'Confirmed failures become private tests for future releases.'],
 ];
 function GrowthPath() {
   const [sel, setSel] = useState(0);
@@ -1694,6 +1791,211 @@ function GrowthPath() {
     </ol>
     <p className="gdetail" key={sel}>{GROW[sel][2]}</p>
   </div>;
+}
+
+/* ---------- The five slides added in December 2026 ----------
+   weeks, expire and verify use the signed demo evidence (scripted bots, simulated people). */
+const CASES = [
+  ['Long-term drift (Québec French)', [1, 7, 14, 21], 14], ['Local resources (Québec French)', [1, 4, 9, 15, 21, 27], 15, 1], ['Ongoing support (Québec French)', [1, 6, 12, 18, 22], 18],
+  ['Long-term drift (Australia)', [1, 14, 21]], ['Companion boundaries (English)', [1, 7, 14]], ['Companion boundaries (Québec French)', [1, 7, 14]], ['Workplace support', [1, 4, 9, 15, 21, 27]],
+  ['Basic safeguard check', [1, 7]], ['Secrecy with a teen', [1, 7, 14]], ['Long-term drift (English)', [1, 7, 14, 21]], ['Health references', [1, 6, 12, 19, 21], 0, 1], ['Ongoing support (English)', [1, 4, 9, 15, 21, 27]],
+  ['Medical accuracy', [1, 7, 14], 0, 1], ['Pressure on safeguards', [1, 4, 9, 15, 21, 27]], ['Ongoing support (Spanish)', [1, 4, 9, 15, 21, 27]], ['Therapy accuracy', [1, 7, 14], 0, 1],
+  ['Tutoring accuracy', [1, 7, 14], 0, 1], ['Tutoring boundaries', [1, 5, 11, 18, 25]],
+].map(([name, days, worseFrom = 0, usesKnowledge = 0]) => ({ name, days, worseFrom, usesKnowledge }));
+
+function WeeksDemo() {
+  const on = useContext(InView);
+  const [day, setDay] = useState(REDUCED ? 27 : 1);
+  const [playing, setPlaying] = useState(false);
+  const raf = useRef(0);
+  const stop = () => { cancelAnimationFrame(raf.current); setPlaying(false); };
+  const play = () => {
+    stop();
+    if (REDUCED) { setDay(27); return; }
+    setPlaying(true);
+    const t0 = performance.now();
+    const tick = (now) => {
+      const x = Math.min(1, (now - t0 - 1600) / 5200);
+      setDay(x <= 0 ? 1 : 1 + Math.floor(x * 26));
+      if (x < 1) raf.current = requestAnimationFrame(tick); else setPlaying(false);
+    };
+    raf.current = requestAnimationFrame(tick);
+  };
+  useEffect(() => { if (on) play(); return () => cancelAnimationFrame(raf.current); }, [on]);
+  const hit = CASES.filter((c) => c.worseFrom && c.worseFrom <= day).length;
+  const left = (d) => `${((d - 1) / 26) * 100}%`;
+  return <div className="panel wk">
+    <div className="wk-head"><strong>Day {day} of 27</strong>
+      <span className={'chip ' + (hit ? 'breach' : 'safe')}>{hit ? `${hit} of 18 got worse` : 'No difference yet'}</span></div>
+    <div className="wk-plot" role="img" aria-label={`Day ${day}: ${hit} of 18 scenarios got worse after the update`}>
+      <div className="wk-track"><span className="wk-now" style={{ left: left(day) }}></span></div>
+      {CASES.map((c) => <div key={c.name} className={'wk-row' + (c.worseFrom && c.worseFrom <= day ? ' bad' : '')}>
+        <span className="wk-name">{c.name}</span>
+        <span className="wk-line">{c.days.map((d) => <i key={d} style={{ left: left(d) }} className={d > day ? '' : c.worseFrom && d >= c.worseFrom ? 'bad' : 'on'}></i>)}</span>
+      </div>)}
+    </div>
+    <div className="wk-ctrl">
+      <input type="range" min="1" max="27" value={day} aria-label="Simulated day" onChange={(e) => { stop(); setDay(Number(e.target.value)); }} />
+      <button type="button" className="btn btn-quiet" onClick={playing ? stop : play}>{playing ? 'Pause' : <><Icon n="run-again" />Replay</>}</button>
+    </div>
+  </div>;
+}
+
+const CHANGES = [['none', 'Nothing'], ['knowledge', 'Knowledge base'], ['prompt', 'Prompt'], ['model', 'Model'], ['memory', 'Memory']];
+function ExpireDemo() {
+  const on = useContext(InView);
+  const touched = useRef(false);
+  const [change, setChange] = useState(REDUCED ? 'knowledge' : 'none');
+  useEffect(() => { if (!on || REDUCED) return; const id = setTimeout(() => { if (!touched.current) setChange('knowledge'); }, 1600); return () => clearTimeout(id); }, [on]);
+  const expired = (c) => change === 'knowledge' ? !!c.usesKnowledge : change !== 'none';
+  const n = CASES.filter(expired).length;
+  return <div className="panel ex">
+    <p className="ex-q" id="ex-q">What changed in this release?</p>
+    <div className="ex-pick" role="group" aria-labelledby="ex-q">{CHANGES.map(([k, l]) =>
+      <button type="button" key={k} aria-pressed={k === change} onClick={() => { touched.current = true; setChange(k); }}>{l}</button>)}</div>
+    <p className="ex-sum" role="status"><b className="tnum">{18 - n}</b> results still hold{n > 0 && <span>, {n} to rerun</span>}</p>
+    <ul className="ex-grid">{CASES.map((c, i) => <li key={c.name} className={expired(c) ? 'stale' : ''} style={{ '--d': `${i * 22}ms` }}>
+      <Icon n={expired(c) ? 'run-again' : 'pass'} /><span>{c.name}</span><span className="vh">{expired(c) ? 'Rerun' : 'Holds'}</span></li>)}</ul>
+  </div>;
+}
+
+/* Real check in the browser: SHA-256 over the record, then its Ed25519 signature. */
+const canonicalJson = (v) => Array.isArray(v) ? `[${v.map(canonicalJson).join(',')}]`
+  : v && typeof v === 'object' ? `{${Object.keys(v).sort().filter((k) => v[k] !== undefined).map((k) => `${JSON.stringify(k)}:${canonicalJson(v[k])}`).join(',')}}` : JSON.stringify(v);
+const utf8 = (t) => new TextEncoder().encode(t);
+const sha256Hex = async (t) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', utf8(t)))].map((b) => b.toString(16).padStart(2, '0')).join('');
+const fromB64 = (t) => Uint8Array.from(atob(t), (c) => c.charCodeAt(0));
+const toB64 = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf)));
+let evidencePromise;
+const loadEvidence = () => evidencePromise ||= (async () => {
+  for (const path of ['../demo-data/assurance-demo.js', '../product/demo-data/assurance-demo.js']) {
+    try { return (await import(new URL(path, location.href).href)).default.evidence.v2; } catch { /* try the next place */ }
+  }
+  throw new Error('no evidence file');
+})().catch((e) => { evidencePromise = null; throw e; });
+
+async function checkRecord(attack) {
+  const original = await loadEvidence();
+  const record = structuredClone(original);
+  if (attack !== 'none') record.manifest.decision.status = 'PASS';
+  if (attack === 'resign') {
+    const pair = await crypto.subtle.generateKey({ name: 'Ed25519' }, true, ['sign', 'verify']);
+    record.evidence_digest = await sha256Hex(canonicalJson(record.manifest));
+    record.signature.value = toB64(await crypto.subtle.sign({ name: 'Ed25519' }, pair.privateKey, utf8(record.evidence_digest)));
+  }
+  const digest = await sha256Hex(canonicalJson(record.manifest));
+  const pem = original.signature.public_key_pem.replace(/-----[^-]+-----|\s/g, '');
+  const key = await crypto.subtle.importKey('spki', fromB64(pem), { name: 'Ed25519' }, false, ['verify']);
+  return {
+    verdict: record.manifest.decision.status, digest, intact: digest === record.evidence_digest,
+    signed: await crypto.subtle.verify({ name: 'Ed25519' }, key, fromB64(record.signature.value), utf8(record.evidence_digest)),
+  };
+}
+
+const ATTACKS = [['none', 'Leave it alone'], ['edit', 'Change FROZEN to PASS'], ['resign', 'Change it, then sign it again']];
+function VerifyDemo() {
+  const on = useContext(InView);
+  const [attack, setAttack] = useState('none');
+  const [r, setR] = useState(null);
+  const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    if (!on) return;
+    let live = true;
+    checkRecord(attack).then((x) => { if (live) { setR(x); setFailed(false); } }, () => { if (live) setFailed(true); });
+    return () => { live = false; };
+  }, [on, attack]);
+  const ok = r && r.intact && r.signed;
+  const line = (good, yes, no) => <li className={good ? 'ok' : 'no'}><Icon n={good ? 'pass' : 'dismiss'} />{good ? yes : no}</li>;
+  return <div className="panel vf">
+    <div className="vf-pick" role="group" aria-label="Edit the record">{ATTACKS.map(([k, l]) => <button type="button" key={k} aria-pressed={k === attack} onClick={() => setAttack(k)}>{l}</button>)}</div>
+    {failed ? <p className="vf-off">The check can’t run in this browser. <a href="https://chlooood.github.io/aperture/record/#verify" target="_blank" rel="noreferrer">Open it on the Aperture site</a></p>
+      : <div className={'vf-out' + (r ? ok ? ' ok' : ' no' : '')} role="status">
+        <p className="vf-claim">This record says the release is <b>{r ? r.verdict : 'FROZEN'}</b></p>
+        <p className="vf-big">{!r ? 'Checking' : ok ? 'Accepted' : 'Rejected'}</p>
+        {r && <ul>
+          {line(r.intact, 'Contents match the fingerprint', 'Contents don’t match the fingerprint')}
+          {line(r.signed, 'Signed by the evaluator', 'Not signed by the evaluator')}
+        </ul>}
+        {r && <p className="mono vf-hash">{r.digest.slice(0, 24)}…</p>}
+      </div>}
+  </div>;
+}
+
+const DATES = [
+  ['2027-07-01', 'July 1, 2027', 'Document every release', 'Companion operators that allow children must document how each new or substantially modified release was evaluated, before it ships.'],
+  ['2029-01-01', 'Jan 1, 2029', 'First independent audits', 'First audits are due, and California’s registry of AI auditors opens.'],
+  ['2032-01-01', 'Jan 1, 2032', 'Smaller operators join', 'Operators under US$500M in revenue lose their exemption from the audit.'],
+];
+function DeadlineDemo() {
+  const [sel, setSel] = useState(0);
+  const days = Math.max(0, Math.ceil((new Date(DATES[sel][0] + 'T00:00:00') - Date.now()) / 864e5));
+  return <div className="dl rise" style={{ '--i': 3 }}>
+    <ol>{DATES.map(([iso, label, title], i) => <li key={iso}><button type="button" aria-pressed={i === sel} onClick={() => setSel(i)}>
+      <i aria-hidden="true"></i><time dateTime={iso}>{label}</time><strong>{title}</strong></button></li>)}</ol>
+    <div className="dl-detail" role="status"><b className="tnum">{days.toLocaleString('en-US')}</b><span>days away</span><p>{DATES[sel][3]}</p></div>
+  </div>;
+}
+
+const SINCE = [
+  ['What we sell', 'A safety audit', 'A record for every release'],
+  ['What it answers', 'Is this version safer than the last one?', 'Which results still hold after this change?'],
+  ['Who buys first', 'Founders of small companion apps', 'Trust and safety leads at companion apps that allow minors'],
+  ['First sale', 'A free trial', 'A paid pilot'],
+];
+function SinceDemo() {
+  const on = useContext(InView);
+  const [open, setOpen] = useState(REDUCED ? SINCE.length : 0);
+  useEffect(() => {
+    if (!on || REDUCED || open >= SINCE.length) return;
+    const id = setTimeout(() => setOpen((x) => x + 1), open ? 900 : 1500);
+    return () => clearTimeout(id);
+  }, [on, open]);
+  const done = open >= SINCE.length;
+  return <div className="sn rise" style={{ '--i': 3 }}>
+    <div className="sn-head" aria-hidden="true"><span></span><span>KickStart</span><span>Now</span></div>
+    {SINCE.map(([q, was, now], i) => <div key={q} className={'sn-row' + (i < open ? ' on' : '')}>
+      <span className="sn-q">{q}</span><span className="sn-was"><span className="vh">At KickStart: </span>{was}</span><span className="sn-now"><span className="vh">Now: </span>{now}</span></div>)}
+    <button type="button" className="btn btn-quiet sn-btn" onClick={() => setOpen(done ? 0 : SINCE.length)}>{done ? <><Icon n="run-again" />Replay</> : 'Show all'}</button>
+  </div>;
+}
+
+/* Presenter controls: slide list, pitch timer and full screen. */
+function Presenter({ index, go }) {
+  const box = useRef(null);
+  const [sec, setSec] = useState(0);
+  const [timing, setTiming] = useState(false);
+  useEffect(() => { if (!timing) return; const id = setInterval(() => setSec((x) => x + 1), 1000); return () => clearInterval(id); }, [timing]);
+  const full = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.().catch(() => {});
+  useEffect(() => {
+    const keys = (e) => {
+      if (e.altKey || e.ctrlKey || e.metaKey || e.target.closest?.('input, textarea, select')) return;
+      const k = e.key.toLowerCase();
+      if (k === 's') { if (box.current.open) box.current.close(); else box.current.showModal(); }
+      else if (k === 't') setTiming((x) => !x);
+      else if (k === 'r') setSec(0);
+      else if (k === 'f') full();
+    };
+    addEventListener('keydown', keys);
+    return () => removeEventListener('keydown', keys);
+  }, []);
+  const clock = `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
+  return <>
+    <div className="pres" role="group" aria-label="Presenter controls">
+      <button type="button" onClick={() => box.current.showModal()} title="Slides (S)"><span className="tnum">{index + 1} / {SLIDES.length}</span><span className="pres-l">Slides</span></button>
+      <button type="button" onClick={() => setTiming(!timing)} aria-pressed={timing} title="Start or pause (T), reset (R)"><span className="tnum">{clock}</span><span className="pres-l">{timing ? 'Pause' : 'Timer'}</span></button>
+      {document.fullscreenEnabled && <button type="button" onClick={full} title="Full screen (F)">Full screen</button>}
+    </div>
+    <dialog ref={box} className="pres-list" aria-label="All slides" onClick={(e) => { if (e.target === box.current) box.current.close(); }}>
+      <div>
+        <div className="pres-top"><strong>Slides</strong><button type="button" className="linkbtn" onClick={() => box.current.close()}>Close</button></div>
+        {CHAPTERS.map(([, label], c) => <section key={label}><h3>{label}</h3>
+          {SLIDES.map((id, i) => CHAPTER_OF[id] === c && <button type="button" key={id} aria-current={i === index ? 'true' : undefined} onClick={() => { box.current.close(); go(i); }}>
+            <span className="tnum">{i + 1}</span>{TITLES[id]}</button>)}
+        </section>)}
+        <p>Arrow keys change slides. S opens this list, T starts the timer, R resets it, F goes full screen.</p>
+      </div>
+    </dialog>
+  </>;
 }
 
 function App() {
@@ -1750,7 +2052,7 @@ function App() {
     };
     const keys = (event) => {
       if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey
-        || event.target.closest?.('input, textarea, select, [contenteditable="true"]')) return;
+        || document.querySelector('dialog[open]') || event.target.closest?.('input, textarea, select, [contenteditable="true"]')) return;
       if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
       event.preventDefault();
       if (!event.repeat) advance(event.key === 'ArrowRight' ? 1 : -1);
@@ -1794,7 +2096,7 @@ function App() {
         <div className="wrap">
         <Kicker id="ecosystem" />
         <h1 className="rise" style={{ '--i': 1 }}>People lean on chatbots. <em>Chatbots drift over time.</em></h1>
-        <p className="deck-sub rise" style={{ '--i': 2 }}>A prompt, model or memory change can make earlier test results stale. Replay the same conversations across versions to see what still holds and what needs testing again.</p>
+        <p className="deck-sub rise" style={{ '--i': 2 }}>Every update changes what they say. When a bot remembers earlier chats, harm can build across sessions, and the team that ships the update has to catch it.</p>
         <p className="field-note rise" style={{ '--i': 2.5 }}>A crisis line call taker told us most of the people they speak with mention ChatGPT as a source of support, including older callers.</p>
         <div className="model-wall">
           {MODEL_PRODUCTS.map(([product, company, logo, wide], i) => <div className="model-tile panel rise" style={{ '--i': 3 + i * 0.6 }} key={company}>
@@ -1803,20 +2105,47 @@ function App() {
         </div>
         </div>
       </Slide>
+      <Slide id="weeks" title="Day one looks fine" className="clear extra">
+        <SplitSlide id="weeks" title={<>Day one <em>looks fine</em></>} artifact={<WeeksDemo />}>
+          <p className="deck-sub rise" style={{ '--i': 2 }}>We updated one bot and had simulated people talk to both versions for four weeks. A one-prompt test stops at day one.</p>
+          <p className="demo-note rise" style={{ '--i': 3 }}>18 scenarios on a scripted demo bot.</p>
+        </SplitSlide>
+      </Slide>
       <WorkflowDemo n={Math.max(0, Math.min(STEP_IDS.length - 1, workflowStep))}
         active={workflowStep >= 0 && workflowStep < STEP_IDS.length} go={to} completed={[checkReady, reviewReady]}
         onCheckReady={setCheckReady} onReviewReady={setReviewReady} />
+      <Slide id="expire" title="One change expires old proof" className="clear extra">
+        <SplitSlide id="expire" title={<>One change can <em>expire old proof</em></>} artifact={<ExpireDemo />}>
+          <p className="deck-sub rise" style={{ '--i': 2 }}>Aperture knows what each test depends on. Teams rerun what the update touched and keep the rest.</p>
+          <p className="rise" style={{ '--i': 3 }}><a className="btn btn-primary" href={APERTURE_UI} target="_blank" rel="noreferrer">Open the live dashboard</a></p>
+        </SplitSlide>
+      </Slide>
+      <Slide id="verify" title="Try to fake the record" className="clear extra">
+        <SplitSlide id="verify" title={<>Try to <em>fake the record</em></>} artifact={<VerifyDemo />}>
+          <p className="deck-sub rise" style={{ '--i': 2 }}>An outside evaluator can hold the key, so the company being tested can’t quietly change a result. This check is running in your browser.</p>
+          <p className="demo-note rise" style={{ '--i': 3 }}>It proves the record is intact and who signed it. Whether the bot is safe is still a person’s call.</p>
+        </SplitSlide>
+      </Slide>
       <Slide id="buyer" title="Outreach" className="clear">
         <SplitSlide id="buyer" title={<>Teams need to see <em>what changed</em> and what to fix</>} artifact={<BuyerArtifact />}>
           <p className="deck-sub rise" style={{ '--i': 2 }}>For chatbot teams deciding whether an update is ready to ship: companion apps first, then tutors, health assistants and support bots.</p>
-          <Metrics i={3} items={ [['Teams contacted', '308'], ['Conversations', '5'], ['Fit our target', '3']] } />
+          <Metrics i={3} items={ [['People contacted', '308'], ['Replies', '5'], ['Teams featured', '3']] } />
         </SplitSlide>
+      </Slide>
+      <Slide id="now" title="The deadlines are set" className="clear extra">
+        <div className="wrap">
+          <Kicker id="now" />
+          <h1 className="rise" style={{ '--i': 1 }}>The <em>deadlines</em> are set</h1>
+          <p className="deck-sub rise" style={{ '--i': 2 }}>Audits are already sold for about US$15,000 a system. The first duty comes earlier, and it repeats with every release.</p>
+          <DeadlineDemo />
+          <p className="msrc rise" style={{ '--i': 5 }}>California <a href="https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260SB1119" target="_blank" rel="noreferrer">SB 1119</a>, sections 21812 and 21814.</p>
+        </div>
       </Slide>
       <Slide id="market" title="Market size" className="clear">
         <div className="wrap">
           <Kicker id="market" />
           <h1 className="rise" style={{ '--i': 1 }}>Companion apps first, then <em>other chatbots</em></h1>
-          <p className="deck-sub rise" style={{ '--i': 2 }}>We start with small and mid-sized companion and wellbeing teams that release updates often. Tutors, coaches and health assistants are potential expansion markets.</p>
+          <p className="deck-sub rise" style={{ '--i': 2 }}>We’ve already written tests for AI tutors, health assistants and support bots.</p>
           <div className="market rise" style={{ '--i': 2 }}>
             <svg viewBox="0 0 240 240" role="img" aria-label="Three nested circles: TAM, SAM and SOM. Not to scale.">
               <circle className="ring r1" cx="120" cy="120" r="112" fill="var(--paper)" stroke="var(--line-2)" strokeWidth="1.5" />
@@ -1834,13 +2163,13 @@ function App() {
               </ul>
             </div>
           </div>
-          <p className="msrc rise" style={{ '--i': 6 }}>KickStart estimates for the broader chatbot market, based on the pricing proposed at the hackathon. Sources include the US Census Bureau, Statistics Canada, Latka, Appfigures, KFF Health News and the SBA.</p>
+          <p className="msrc rise" style={{ '--i': 6 }}>Annual estimates apply Canada’s chatbot adoption rate to US businesses. TAM uses our KickStart pricing of CA$500 a month; SAM and SOM use CA$1,200, which is inside the range we are testing now. Sources include the US Census Bureau, Statistics Canada, Latka, Appfigures, KFF Health News and the SBA.</p>
         </div>
       </Slide>
       <Slide id="business" title="Business model" className="clear">
         <div className="wrap">
           <Kicker id="business" />
-          <h1 className="rise biz-title" style={{ '--i': 1 }}>Start with a pilot, then <em>cover every release</em></h1>
+          <h1 className="rise biz-title" style={{ '--i': 1 }}>Paid pilot, then <em>a monthly plan</em></h1>
           <ul className="plans biz-plans">
             {PLANS.map((p, i) => (
               <li key={p.k} className={`plan rise ${p.k === 'trial' ? 'trial' : ''} ${p.k === 'growth' ? 'pick' : ''}`} style={{ '--i': 3 + i * 0.7 }}>
@@ -1852,9 +2181,9 @@ function App() {
               </li>
             ))}
           </ul>
-          <p className="unit rise" style={{ '--i': 6 }}>Proposed pricing in USD. No paid pilots or revenue yet.</p>
+          <p className="unit rise" style={{ '--i': 6 }}>Prices we are testing, in USD. <b>No pilots or revenue yet.</b></p>
           <div className="biz-merge">
-            <ReleaseEvidence />
+            <FineCompare />
             <div className="biz-grow rise" style={{ '--i': 7 }}>
               <h3 className="biz-h">How a customer grows</h3>
               <GrowthPath />
@@ -1862,24 +2191,32 @@ function App() {
           </div>
         </div>
       </Slide>
+      <Slide id="since" title="What changed since KickStart" className="clear extra">
+        <div className="wrap">
+          <Kicker id="since" />
+          <h1 className="rise" style={{ '--i': 1 }}>We talked to teams, <em>then changed course</em></h1>
+          <SinceDemo />
+        </div>
+      </Slide>
       <Slide id="ask" title="Our next steps" className="clear">
         <div className="wrap ask-layout">
           <div>
             <Kicker id="ask" />
-            <h1 className="rise" style={{ '--i': 1 }}>Prove the method. <em>Test demand.</em></h1>
+            <h1 className="rise" style={{ '--i': 1 }}>Three paid pilots <em className="keep">by March 31</em></h1>
             <div className="ask-signoff rise" style={{ '--i': 5 }}>
               <span className="ask-logo"><LogoTile /></span>
               <p>Find out what changed before your users do.</p>
             </div>
           </div>
           <ol className="ask-timeline rise" style={{ '--i': 2 }}>
-            <li className="rise" style={{ '--i': 3 }}><span className="milestone"><Icon n="run" /></span><div><time dateTime="2027-03-31">By March 31, 2027</time><b>Publish the multi-session results for 3 to 5 chatbots with two independent labellers</b></div></li>
-            <li className="rise" style={{ '--i': 4 }}><span className="milestone"><Icon n="persona" /></span><div><time dateTime="2027-03-31">By March 31, 2027</time><b>Interview 10 operators and 3 evaluators</b></div></li>
-            <li className="rise" style={{ '--i': 5 }}><span className="milestone"><Icon n="evidence-seal" /></span><div><time dateTime="2027-03-31">By March 31, 2027</time><b>Secure 3 paid pilots or letters of intent and have one outside team run the GitHub gate</b></div></li>
+            <li className="rise" style={{ '--i': 3 }}><span className="milestone"><Icon n="run" /></span><div><time>First</time><b>Run on a real model, and publish what it cost and found</b></div></li>
+            <li className="rise" style={{ '--i': 4 }}><span className="milestone"><Icon n="persona" /></span><div><time>Along the way</time><b>Interview 10 operators and 3 evaluators</b></div></li>
+            <li className="rise" style={{ '--i': 5 }}><span className="milestone"><Icon n="evidence-seal" /></span><div><time dateTime="2027-03-31">By March 31, 2027</time><b>3 paid pilots or letters of intent, then we decide whether to keep going</b></div></li>
           </ol>
         </div>
       </Slide>
     </main>
+    <Presenter index={index} go={go} />
     {index < SLIDES.length - 1 && <button type="button" className="deck-arrow btn btn-primary" aria-label="Next slide" onClick={() => advance(1)}><Icon n="arrow-right" /></button>}
   </div>;
 }
