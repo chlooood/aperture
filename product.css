@@ -487,3 +487,17 @@ dd { margin: 4px 0 0; color: var(--muted); font-size: 15px; }
   .release-plane, .candidate-plane[data-diverged="true"] { transform: none; box-shadow: none; }
   .release-planes { gap: 6px; }
 }
+
+/* ---------- Pitch deck and Devpost ---------- */
+.hero-links { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 18px 0 10px; font-weight: 600; font-size: 15px; }
+.hero-links a { text-underline-offset: .3em; text-decoration-color: var(--gold); text-decoration-thickness: 2px; padding: 6px 0; }
+.hero-links a:hover { color: var(--gold); }
+.more { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 3vw, 40px); margin-top: clamp(40px, 5vw, 64px); }
+.more a { display: grid; text-decoration: none; }
+.more img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; margin-bottom: 14px; transition: border-color .2s ease; }
+.more a:hover img { border-color: var(--gold); }
+.more strong { font: 500 24px/1.2 var(--display); }
+.more a:hover strong { text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: .2em; }
+.more span { font-size: 15px; color: var(--muted); }
+@media (min-width: 961px) and (max-width: 1120px) { .corporate-landing nav a[href="#how"] { display: none; } }
+@media (max-width: 620px) { .more { grid-template-columns: 1fr; } .foot-links { flex-wrap: wrap; } }
